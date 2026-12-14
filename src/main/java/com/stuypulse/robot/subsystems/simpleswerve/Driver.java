@@ -5,19 +5,33 @@
 package com.stuypulse.robot.subsystems.simpleswerve;
 
 public class Driver {
-    // 2d array of positions, encoded as x and y coordinates as well as a rotation, in degrees
-    
-    // store a drive controller and turn controller
+    private double[][] pos;
+    private int currentI;
+
+    private DriveController driveController;
+    private TurnController turnController;
 
     public Driver() {
-        // fill this out
+        this.pos =
+                new double[][] {
+                    {0.0, 0.0, 0.0},
+                    {1.0, 0.0, 90.0},
+                    {1.0, 1.0, 180.0},
+                    {0.0, 1.0, 90.0}
+                };
+
+        this.currentI = 0;
+        this.driveController = new DriveController();
+        this.turnController = new TurnController();
     }
 
-    /**
-     * Write this method such that every time it is called, the controllers have their values
-     * updated to the next target pose.
-     */
     public void advance() {
-        // write your code here! this will act like the main method
+        if (currentI < pos.length) {
+            driveController.setX(pos[currentI][0]);
+            driveController.setY(pos[currentI][1]);
+            turnController.setAngleDegrees(pos[currentI][2]);
+
+            currentI++;
+        }
     }
 }

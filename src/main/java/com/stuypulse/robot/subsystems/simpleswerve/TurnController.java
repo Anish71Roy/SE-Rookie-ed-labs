@@ -4,18 +4,18 @@
 /**************************************************************/
 package com.stuypulse.robot.subsystems.simpleswerve;
 
-public class TurnController { // Remember to make this use checkable!
+public class TurnController {
     private double angleDegrees;
 
     public TurnController() {
-        // fill out the initialization of the angleDegrees variable
+        this.angleDegrees = 0.0;
     }
 
     public double getAngleDegrees() {
-        return 0.0; // placeholder, replace this!
+        return angleDegrees;
     }
 
     public void setAngleDegrees(double angle) {
-        // fill this out!
+        this.angleDegrees = angle;
     }
 }
